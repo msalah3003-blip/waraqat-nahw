@@ -21,7 +21,7 @@
   <script>
   /* Cards come from the content bundle, grouped by grade, so a new grade never lands
      in the same list under the same label as the one before it. */
-  (function () {
+  document.addEventListener('DOMContentLoaded', function () {
     var C = window.WN_CONTENT || { lessons: [] }, M = C.meta || {};
     var root = document.getElementById('cards-root');
     if (!root) return;
@@ -46,7 +46,7 @@
       out += '</ul>';
     });
     root.innerHTML = out;
-  })();
+  });
   </script>
   <p class="note-line" id="review-note" hidden></p>
   <div class="band">
