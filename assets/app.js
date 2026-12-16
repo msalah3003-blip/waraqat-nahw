@@ -20,9 +20,10 @@
   document.title = L.title + ' — ورقة عمل ومفتاح إجابة | ' + (M.name || 'ورقة نحو');
   var h = document.getElementById('lesson-heading');
   if (h) h.textContent = L.title;
+  var BOOK = L.book || M.book, BOOKURL = L.url || M.url;
   var s = document.getElementById('lesson-source');
   if (s) s.innerHTML = esc(L.bookLesson) + ' · ' + esc(L.section) + ' · صفحة ' + L.bookPages.join('، ') +
-      ' من <a href="' + esc(M.url) + '" target="_blank" rel="noopener">' + esc(M.book) + '</a>';
+      ' من <a href="' + esc(BOOKURL) + '" target="_blank" rel="noopener">' + esc(BOOK) + '</a>';
 
   function sourceLine(){
     return esc(L.bookLesson) + ' · ' + esc(L.section) + ' · كتاب الوزارة صفحة ' + L.bookPages.join('، ');
