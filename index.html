@@ -24,7 +24,7 @@
       <p class="m" style="margin-top:10px"><a class="btn" href="lesson.html?l=ar4-t1-d2">افتح الورقة</a></p>
     </li>
   </ul>
-  <p class="note-line">الورقة الأولى قيد المراجعة على صفحة الكتاب قبل نشرها للصف.</p>
+  <p class="note-line" id="review-note" hidden></p>
   <div class="band">
     <p style="margin:0">تُطبع الورقة في صفحتين: صفحة للتلميذ وصفحة للمفتاح. لا إعلانات ولا اشتراك داخل الورقة نفسها.</p>
     <p style="margin:10px 0 0">قناة «ورقة نحو» على يوتيوب قيد الإنشاء، وسيظهر رابطها هنا عند جاهزيتها.</p>
@@ -34,5 +34,20 @@
   <p>ورقة نحو — أوراق عمل مجانية من كتاب الوزارة، ومعها مفتاح الإجابة ورقم الصفحة. الموقع مجاني بالكامل، والاشتراك في القناة اختياري ولا يحجب أي ورقة.</p>
   <p>الكتاب: <a href="https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Arabic_language_prim4_t1.pdf" target="_blank" rel="noopener">كتاب اللغة العربية للصف الرابع الابتدائي، الفصل الدراسي الأول 2026/2027</a></p>
 </div></footer>
+<script src="assets/content.js"></script>
+<script>
+/* The review line appears only while a sheet on this page is still unreviewed, so it
+   never contradicts a sheet that has been checked against the book page. */
+(function () {
+  var C = window.WN_CONTENT || { lessons: [] };
+  var pending = (C.lessons || []).filter(function (L) { return L.status === 'review'; }).length;
+  if (!pending) return;
+  var n = document.getElementById('review-note');
+  if (!n) return;
+  n.textContent = (pending === 1 ? 'ورقة واحدة قيد المراجعة' : pending + ' أوراق قيد المراجعة') +
+    ' على صفحة الكتاب قبل نشرها للصف.';
+  n.hidden = false;
+})();
+</script>
 </body>
 </html>
