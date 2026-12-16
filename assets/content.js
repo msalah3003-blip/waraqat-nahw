@@ -142,7 +142,7 @@ window.WN_CONTENT = {
  ],
  "book": "كتاب اللغة العربية — الصف الخامس الابتدائي — الفصل الدراسي الأول",
  "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Arabic_langugae_prim5_t1.pdf",
- "status": "review",
+ "status": "verified",
  "facts": [
   {
    "t": "المفعول به هو الاسم الذي يقع عليه فعل الفاعل.",
