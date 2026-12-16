@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ورقة نحو — أوراق عمل من كتاب الوزارة بمفتاح الإجابة</title>
-<meta name="description" content="أوراق عمل مجانية من كتاب اللغة العربية للصف الرابع الابتدائي، مع مفتاح الإجابة ورقم صفحة الكتاب.">
+<meta name="description" content="أوراق عمل مجانية من كتاب اللغة العربية لوزارة التربية والتعليم، مع مفتاح الإجابة ورقم صفحة الكتاب.">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-lesson="ar4-t1-d2">
@@ -17,13 +17,37 @@
     <p class="promise">أوراق عمل من كتاب الوزارة المصري، ومعها مفتاح الإجابة ورقم الصفحة.</p>
     <p class="sub">تُطبع الورقة من الهاتف أو تُرسل إلى مجموعة واتساب. كل سؤال في الورقة جوابه في صفحة الكتاب المكتوبة في أعلاها، ومفتاح الإجابة في صفحة مستقلة.</p>
   </section>
-  <ul class="cards">
-    <li>
-      <p class="t">أنواع الكلمة: الاسم والفعل والحرف</p>
-      <p class="m">الدرس الثاني: صندوق الأحلام · القواعد النحوية · كتاب الوزارة صفحة 15 · ٨ أسئلة ومفتاح إجابة</p>
-      <p class="m" style="margin-top:10px"><a class="btn" href="lesson.html?l=ar4-t1-d2">افتح الورقة</a></p>
-    </li>
-  </ul>
+  <div id="cards-root"></div>
+  <script>
+  /* Cards come from the content bundle, grouped by grade, so a new grade never lands
+     in the same list under the same label as the one before it. */
+  (function () {
+    var C = window.WN_CONTENT || { lessons: [] }, M = C.meta || {};
+    var root = document.getElementById('cards-root');
+    if (!root) return;
+    function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+    var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢','١٣','١٤','١٥','١٦','١٧','١٨','١٩','٢٠'];
+    function ar(n){ return AR[n] || String(n); }
+    var groups = [], byGrade = {};
+    (C.lessons || []).forEach(function (L) {
+      var g = L.grade || M.grade || '';
+      if (!byGrade[g]) { byGrade[g] = []; groups.push(g); }
+      byGrade[g].push(L);
+    });
+    var out = '';
+    groups.forEach(function (g) {
+      out += '<h2 class="grade-h" style="margin:34px 0 14px;font-size:1.25rem">' + esc(g) + '</h2><ul class="cards">';
+      byGrade[g].forEach(function (L) {
+        out += '<li><p class="t">' + esc(L.title) + '</p>' +
+          '<p class="m">' + esc(L.bookLesson) + ' · ' + esc(L.section) + ' · كتاب الوزارة صفحة ' + (L.bookPages || []).join('، ') +
+          ' · ' + ar((L.items || []).length) + ' أسئلة ومفتاح إجابة</p>' +
+          '<p class="m" style="margin-top:10px"><a class="btn" href="lesson.html?l=' + encodeURIComponent(L.id) + '">افتح الورقة</a></p></li>';
+      });
+      out += '</ul>';
+    });
+    root.innerHTML = out;
+  })();
+  </script>
   <p class="note-line" id="review-note" hidden></p>
   <div class="band">
     <p style="margin:0">تُطبع الورقة في صفحتين: صفحة للتلميذ وصفحة للمفتاح. لا إعلانات ولا اشتراك داخل الورقة نفسها.</p>
