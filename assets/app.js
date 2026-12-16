@@ -21,6 +21,8 @@
   var h = document.getElementById('lesson-heading');
   if (h) h.textContent = L.title;
   var BOOK = L.book || M.book, BOOKURL = L.url || M.url;
+  var bc = document.getElementById('book-credit');
+  if (bc && BOOK && BOOKURL) bc.innerHTML = 'الكتاب: <a href="' + esc(BOOKURL) + '" target="_blank" rel="noopener">' + esc(BOOK) + '</a>';
   var s = document.getElementById('lesson-source');
   if (s) s.innerHTML = esc(L.bookLesson) + ' · ' + esc(L.section) + ' · صفحة ' + L.bookPages.join('، ') +
       ' من <a href="' + esc(BOOKURL) + '" target="_blank" rel="noopener">' + esc(BOOK) + '</a>';
