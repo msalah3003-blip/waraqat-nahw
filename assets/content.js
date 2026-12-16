@@ -15,7 +15,7 @@ window.WN_CONTENT = {
    "bookPages": [
     15
    ],
-   "status": "review",
+   "status": "verified",
    "facts": [
     {
      "t": "الكلمة ثلاثة أنواع: اسم، وفعل، وحرف.",
