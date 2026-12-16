@@ -41,6 +41,7 @@ footer.site{padding:26px 0 40px;color:#6b5850;font-size:15px}
 table.key{width:100%;border-collapse:collapse;font-size:15px}
 table.key th,table.key td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:start}
 table.key th{background:var(--soft)}
+.note-line{color:#6b5850;font-size:15px;margin:6px 0 20px;padding-inline-start:14px;border-inline-start:4px solid var(--gold)}
 .note{background:#fff8e6;border:1px solid var(--gold);border-radius:10px;padding:12px 14px;font-size:15px;margin:18px 0}
 /* phone */
 @media (max-width:640px){
