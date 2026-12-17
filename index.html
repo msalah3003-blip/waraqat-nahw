@@ -19,28 +19,39 @@
   </section>
   <div id="cards-root"></div>
   <script>
-  /* Cards come from the content bundle, grouped by grade, so a new grade never lands
-     in the same list under the same label as the one before it. */
+  /* Cards come from the content bundle: grouped by grade in school order, and inside a
+     grade in the book's own page order, because a teacher finds a sheet by its page. */
   document.addEventListener('DOMContentLoaded', function () {
     var C = window.WN_CONTENT || { lessons: [] }, M = C.meta || {};
     var root = document.getElementById('cards-root');
     if (!root) return;
     function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
-    var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢','١٣','١٤','١٥','١٦','١٧','١٨','١٩','٢٠'];
-    function ar(n){ return AR[n] || String(n); }
+    function ar(n){ return String(n == null ? '' : n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
+    var ORDER = ['الصف الثاني الابتدائي','الصف الثالث الابتدائي','الصف الرابع الابتدائي','الصف الخامس الابتدائي','الصف السادس الابتدائي'];
     var groups = [], byGrade = {};
     (C.lessons || []).forEach(function (L) {
       var g = L.grade || M.grade || '';
       if (!byGrade[g]) { byGrade[g] = []; groups.push(g); }
       byGrade[g].push(L);
     });
+    function page(L){ return (L.bookPages || [])[0] || 0; }
+    groups.sort(function (a, b) {
+      var ia = ORDER.indexOf(a), ib = ORDER.indexOf(b);
+      if (ia < 0) ia = 99;
+      if (ib < 0) ib = 99;
+      return ia - ib;
+    });
     var out = '';
     groups.forEach(function (g) {
+      var list = byGrade[g].slice().sort(function (a, b) { return page(a) - page(b); });
       out += '<h2 class="grade-h" style="margin:34px 0 14px;font-size:1.25rem">' + esc(g) + '</h2><ul class="cards">';
-      byGrade[g].forEach(function (L) {
+      list.forEach(function (L) {
+        var pages = (L.bookPages || []).map(ar).join('، ');
+        var meta = [L.bookLesson, L.section, ar((L.items || []).length) + ' أسئلة ومفتاح إجابة']
+          .filter(Boolean).map(esc).join(' · ');
         out += '<li><p class="t">' + esc(L.title) + '</p>' +
-          '<p class="m">' + esc(L.bookLesson) + ' · ' + esc(L.section) + ' · كتاب الوزارة صفحة ' + (L.bookPages || []).join('، ') +
-          ' · ' + ar((L.items || []).length) + ' أسئلة ومفتاح إجابة</p>' +
+          '<p class="m" style="margin:2px 0 6px">صفحة ' + pages + (L.unit ? ' · ' + esc(L.unit) : '') + '</p>' +
+          '<p class="m">' + meta + '</p>' +
           '<p class="m" style="margin-top:10px"><a class="btn" href="lesson.html?l=' + encodeURIComponent(L.id) + '">افتح الورقة</a></p></li>';
       });
       out += '</ul>';
@@ -59,7 +70,7 @@
   <p>ورقة نحو — أوراق عمل مجانية من كتاب الوزارة، ومعها مفتاح الإجابة ورقم الصفحة. الموقع مجاني بالكامل، والاشتراك في القناة اختياري ولا يحجب أي ورقة.</p>
   <p>الكتب: <a href="https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary4/Term1/StudentBook/Arabic_language_prim4_t1.pdf" target="_blank" rel="noopener">كتاب اللغة العربية للصف الرابع الابتدائي</a> · <a href="https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Primary/Primary5/Term1/StudentBook/Arabic_langugae_prim5_t1.pdf" target="_blank" rel="noopener">كتاب اللغة العربية للصف الخامس الابتدائي</a> — الفصل الدراسي الأول 2026/2027</p>
 </div></footer>
-<script src="assets/content.js?v=38"></script>
+<script src="assets/content.js?v=39"></script>
 <script>
 /* The review line appears only while a sheet on this page is still unreviewed, so it
    never contradicts a sheet that has been checked against the book page. */
