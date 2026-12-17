@@ -53,8 +53,18 @@ table.key th{background:var(--soft)}
  .sheet h2{font-size:19px}
  .sheet ol{padding-inline-start:22px}
  .sheet .opts{gap:4px 14px;font-size:16px}
- table.key{font-size:14px}
- table.key th,table.key td{padding:6px 7px}
+ /* key becomes one card per question: a four-column table is unreadable at 390px */
+ table.key,table.key tbody,table.key tr,table.key td{display:block;width:auto}
+ table.key thead{display:none}
+ table.key{border-collapse:separate;font-size:15px}
+ table.key tr{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px;background:#fff}
+ table.key td{border:0;padding:0;margin:0;text-align:start}
+ table.key td:nth-child(1){font-weight:700;line-height:1.5;margin-bottom:4px}
+ table.key td:nth-child(2){font-size:17px;font-weight:700;color:var(--plum-d);margin-bottom:6px}
+ table.key td:nth-child(3){font-size:13px;color:#5a4a44;margin-bottom:3px}
+ table.key td:nth-child(4){font-size:13px;color:#5a4a44}
+ table.key td:nth-child(3)::before{content:"اللي بينه وبين اللي يعرفه التلميذ: ";font-weight:600;color:#6b5850}
+ table.key td:nth-child(4)::before{content:"صفحة الكتاب: ";font-weight:600;color:#6b5850}
  .btn{width:100%;text-align:center}
 }
 /* print: sheet and key only, nothing else */
