@@ -22,6 +22,18 @@ nav.site a{color:#f6e9d2;border:0;font-size:16px;margin-inline-start:16px}
 .band{background:var(--soft);border:1px dashed var(--gold);border-radius:14px;padding:16px 18px;margin:26px 0}
 .band p{margin:0 0 10px}
 footer.site{padding:26px 0 40px;color:#6b5850;font-size:15px}
+/* --- ثلاثة مواضع دعوة للقناة: شريط علوي، بلوك بعد المحتوى، بلوك في الفوتر --- */
+.strip{background:var(--plum-d);color:#f6e9d2;font-size:15px;padding:8px 0}
+.strip .wrap{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;text-align:center;line-height:1.6}
+.strip a{color:var(--gold);border-bottom:1px solid var(--gold);font-weight:700;white-space:nowrap}
+.endcta{background:#fff;border:2px solid var(--gold);border-radius:14px;padding:20px 22px;margin:30px 0}
+.endcta h2{font-size:20px;margin:0 0 8px;color:var(--plum-d)}
+.endcta p{margin:0 0 14px;font-size:17px}
+.footcta{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:0 0 18px}
+.footcta p{margin:0 0 12px}
+.footcta .btn{font-size:17px}
+@media (max-width:640px){ .strip{font-size:14px} .endcta,.footcta{padding:16px 14px} }
+
 /* lesson page */
 .lessonbar{background:#fff;border-bottom:1px solid var(--line);padding:14px 0}
 .lessonbar h1{font-size:22px;margin:0 0 4px}
@@ -71,7 +83,7 @@ table.key th{background:var(--soft)}
 @media print{
  @page{size:A4;margin:12mm}
  body{background:#fff;font-size:13pt}
- header.site,.lessonbar,.tools,.band,.note,footer.site,nav{display:none!important}
+ header.site,.lessonbar,.tools,.band,.note,footer.site,nav,.strip,.endcta,.footcta{display:none!important}
  .wrap{max-width:none;padding:0}
  .sheet{border:0;padding:0;margin:0;border-radius:0}
  .sheet.key-sheet{break-before:page}
