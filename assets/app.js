@@ -17,9 +17,9 @@
   var AR = ['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢'];
   function ar(n){ return AR[n-1] || String(n); }
 
-  document.title = L.title + ' — ورقة عمل ومفتاح إجابة | ' + (M.name || 'ورقة نحو');
+  document.title = 'ورقة عمل نحو ' + (L.grade || '') + ' — ' + L.title + ' | مفتاح الإجابة ورقم صفحة الكتاب';
   var h = document.getElementById('lesson-heading');
-  if (h) h.textContent = L.title;
+  if (h) h.textContent = 'ورقة عمل نحو: ' + L.title;
   var BOOK = L.book || M.book, BOOKURL = L.url || M.url;
   function creditFooter(){
     var bc = document.getElementById('book-credit');
