@@ -9,10 +9,19 @@
     var id = p.get('l') || (document.body.getAttribute('data-lesson') || '');
     var found = null;
     (C.lessons || []).forEach(function (L) { if (L.id === id) found = L; });
-    return found || (C.lessons || [])[0];
+    if (id && !found) return null;
+        return found || (C.lessons || [])[0];
   }
   var L = lessonFromUrl();
-  if (!L) return;
+if (!L) {
+    document.title = 'الورقة غير موجودة | ورقة نحو';
+    var h = document.getElementById('lesson-heading');
+    if (h) h.textContent = 'الورقة غير موجودة';
+    var s = document.getElementById('lesson-source');
+    if (s) s.textContent = 'الرابط اللي فتحته مش بيوصل لورقة على الموقع. ارجع لصفحة كل الأوراق.';
+    return;
+}
+      if (!L) return;
 
   var AR = ['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢'];
   function ar(n){ return AR[n-1] || String(n); }
