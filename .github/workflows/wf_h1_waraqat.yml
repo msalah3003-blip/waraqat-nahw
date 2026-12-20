@@ -1,0 +1,56 @@
+name: "headings: waraqat-nahw pages"
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply heading fixes
+        run: |
+          python3 - <<'PYEOF'
+          PAIRS = [
+              ('about.html', '\u0639\u0646 \u0648\u0631\u0642\u0629 \u0646\u062d\u0648'),
+              ('privacy.html', '\u0633\u064a\u0627\u0633\u0629 \u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629'),
+          ]
+
+          changed = []
+          for p, title in PAIRS:
+              s = open(p, encoding='utf-8').read()
+              if '<h1' in s.lower():
+                  print('skip:', p)
+                  continue
+              old_candidates = ['<p class="promise">\u0639\u0646 \u0648\u0631\u0642\u0629 \u0646\u062d\u0648</p>',
+                                '<p class="promise">\u0627\u0644\u062e\u0635\u0648\u0635\u064a\u0629</p>']
+              done = False
+              for old in old_candidates:
+                  if old in s:
+                      s = s.replace(old, '<h1 class="promise">%s</h1>' % title, 1)
+                      done = True
+                      break
+              if done:
+                  open(p, 'w', encoding='utf-8').write(s)
+                  changed.append(p)
+              else:
+                  print('anchor not found:', p)
+
+          print('changed:', changed)
+
+          PYEOF
+      - name: Commit and push
+        run: |
+          git config user.name "estate-audit"
+          git config user.email "estate-audit@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "pages: heading from each page's own title"
+            git push
+          fi
