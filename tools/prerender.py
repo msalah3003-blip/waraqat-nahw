@@ -64,7 +64,7 @@ def render(lessons, meta):
                 '<li><p class="t">%s</p>'
                 '<p class="m" style="margin:2px 0 6px">صفحة %s%s</p>'
                 '<p class="m">%s</p>'
-                '<p class="m" style="margin-top:10px"><a class="btn" href="lesson.html?l=%s">افتح الورقة</a></p></li>'
+                '<p class="m" style="margin-top:10px"><a class="btn" href="lessons/%s.html">افتح الورقة</a></p></li>'
                 % (esc(L.get("title")), pages, unit, meta_txt, esc(L.get("id")))
             )
         out.append("</ul>")
